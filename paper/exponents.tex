@@ -1,0 +1,500 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lexicographic depth and the Erdos-Rogers exponent},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\ind}{\mathrm{ind}}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+
+\title[Lexicographic depth and the Erd\H{o}s--Rogers exponent]{Lexicographic depth\\ and the Erd\H{o}s--Rogers exponent}
+\author{Shrish Premkrishna}
+\date{December 22, 2026}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begin{document}
+\begin{abstract}
+Let $f_{F,H}(n)$ be the largest $m$ such that every $H$-free graph on $n$ vertices has an $F$-free induced subgraph on $m$ vertices.
+For $H=K_r$ and bipartite graphs $F$ of large minimum degree, Gishboliner, Janzer and Sudakov showed that $f_{F,K_r}(n)=n^{\Theta(1/\log r)}$.
+We determine the exponent for large complete multipartite graphs: for all $2\le s<r$, the exponent for the
+complete $s$-partite graph with parts of size $t$ tends to exactly $1/\lceil\log_s r\rceil$ as $t\to\infty$.
+This is a case of a theorem for hypergraphs of every uniformity. If every pair of vertices of $H$ lies in an edge, then the exponent for large blow-ups of $F$ tends to
+$1/D$, where $D$ is the least number such that the $D$-th lexicographic power of $F$ contains $H$. The upper bound comes from a random construction in which tournaments control the
+copies of~$H$. The condition on $H$ cannot be dropped. The theorems for graphs and for hypergraphs have been formally verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For graphs $F$ and $H$, let $f_{F,H}(n)$ be the largest $m$ such that every
+$H$-free graph on $n$ vertices contains a set of $m$ vertices inducing an
+$F$-free subgraph. When $F$ and $H$ are cliques this is the function of
+Erd\H{o}s and Rogers~\cite{ER}, and $F=K_2$ is the off-diagonal Ramsey problem.
+The study of general $F$ was begun by Balogh, Chen and Luo~\cite{BCL} and by
+Mubayi and Verstra\"ete~\cite{MV}. Here ``$F$-free'' refers to copies of $F$ that need not be induced. Let
+$f^{\ind}_{F,H}(n)$ be the variant in which only induced copies of $F$ are
+forbidden, so that $f_{F,H}(n)\le f^{\ind}_{F,H}(n)$. We always assume that $F$ and $H$ are fixed and have at least one edge.
+
+Gishboliner, Janzer and Sudakov~\cite{GJS} found that targets $F$ of large minimum
+degree behave quite unlike an edge. We have $f_{K_2,K_r}(n)=n^{1/(r-1)+o(1)}$ by the upper bound of Erd\H{o}s and Szekeres~\cite{ES} for off-diagonal Ramsey numbers and the recent lower bound of Brada\v{c} \cite[Theorem~1.1]{B}.
+But for a bipartite graph $F$ of sufficiently large minimum degree they proved
+\begin{equation}\label{eq:gjs}
+ n^{1/\ceil{\log_2 r}-\eps}\le f_{F,K_r}(n)\le O\big(n^{C/\log r}\big)
+\end{equation}
+with an absolute constant $C$ \cite[Theorems~1.7 and~1.8]{GJS}. We show that the lower bound is the truth, rounding included, and
+that the same holds with $s$ parts in place of two. Let $K_s(t)$ be the complete $s$-partite graph with $t$ vertices in each part.
+
+\begin{theorem}[Graphs]\label{thm:graphs}
+Let $2\le s<r$ and $k=\ceil{\log_s r}$.
+\begin{enumerate}
+\item[(i)] For every $\eps>0$ there is a $t$ such that
+$f_{K_s(t),K_r}(n)\ge n^{1/k-\eps}$ for all large $n$.
+\item[(ii)] For every graph $F$ of clique number at most $s$, $f^{\ind}_{F,K_r}(n)\le n^{1/k+o(1)}$.
+\end{enumerate}
+\end{theorem}
+
+So the exponent for $K_s(t)$ in $K_r$-free graphs tends to $1/\ceil{\log_s r}$ as $t\to\infty$, whether or not copies have to be induced. Here and below the exponent stands for
+both the lower and the upper limit of $\log f/\log n$, and the order of the limits is first $n\to\infty$ and then $t\to\infty$. As a function of $r$ the limit is a staircase, with a
+step just after each power of $s$.
+
+\subsection*{All uniformities}
+Theorem~\ref{thm:graphs} is a case of a statement about \emph{$d$-graphs}, that is, $d$-uniform hypergraphs, for any $d\ge2$. The definitions of $f_{F,H}$ and
+$f^{\ind}_{F,H}$ carry over word for word. The \emph{blow-up} $F(t)$ of a $d$-graph $F$ replaces each vertex by $t$ vertices and each edge by all $t^d$ edges with one vertex in each of
+the corresponding parts. The \emph{lexicographic power} $F^{\circ k}$ is $F$ substituted into itself $k$ times. Its vertices are the words of length $k$ over $V(F)$, and $d$ words form
+an edge if, at the first position where they are not all equal, their letters are $d$ different vertices that form an edge of $F$. For example, $K_s^{\circ k}=K_{s^k}$. We say that $G$ \emph{contains} $H$ if $H$ is isomorphic to a subgraph of $G$, not necessarily induced.
+
+\begin{definition}
+The \emph{depth} $D_F(H)$ is the least $k\ge1$ such that some blow-up of $F^{\circ k}$ contains $H$. If there is no such $k$, then $D_F(H)=\infty$. We say that $H$ \emph{covers pairs} if every two
+vertices of $H$ lie in a common edge.
+\end{definition}
+
+If $H$ covers pairs, no blow-up is needed: two vertices in the same part of a blow-up lie in no common edge, so $D_F(H)$ is the least $k$ such that $F^{\circ k}$ itself contains $H$. For
+graphs, covering pairs means being complete. The clique number of $F^{\circ k}$ is the $k$-th power of the clique number $\omega(F)$, so
+$D_F(K_r)=\ceil{\log_{\omega(F)}r}$ for all $r\ge2$.
+
+\begin{theorem}\label{thm:main}
+Let $F$ and $H$ be $d$-graphs, $d\ge2$, and let $D=D_F(H)$.
+\begin{enumerate}
+\item[(i)] If $D<\infty$, then for every $\eps>0$ there is a $t$ such that $f_{F(t),H}(n)\ge n^{1/D-\eps}$ for all large $n$.
+\item[(ii)] If $H$ covers pairs, then $f^{\ind}_{F,H}(n)\le n^{1/D+o(1)}$, where $1/\infty=0$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:graphs} follows: take $F=K_s$ in (i), and note that $D_F(K_r)\ge\ceil{\log_sr}$ if $\omega(F)\le s$ in (ii). In general, $F$ and $F(t)$ give the same depth
+(Section~\ref{sec:lower}). So if $H$ covers pairs, then (ii) applies to $F(t)$ as well, and the exponent for $F(t)$ in $H$-free $d$-graphs tends to exactly $1/D_F(H)$. 
+
+For $d\ge3$ the class of $H$ in (ii) is narrower than for graphs. A complete $d$-graph $H$ has depth $1$ or $\infty$: in an embedding in $F^{\circ k}$ with $k$ minimal, no two vertices can have the same first letter while a third one has another, since the three lie in an edge. So all first letters are different, and
+$H\subseteq F$. Depths between these come from substituting $d$-graphs into each other. If $F$ is a single edge $E$ with three vertices, the smallest example is $F_{3,2}=\{abc,ade,bde,cde\}$, whose Tur\'an density was determined in~\cite{FPS}. It covers pairs and has depth $2$, since it is $E$ with $abc$ substituted for one vertex. So the
+exponent for complete tripartite $3$-graphs $E(t)$ in $F_{3,2}$-free $3$-graphs tends to $1/2$. In general, if $F$ covers pairs, then so does $F^{\circ k}$, and its depth is $k$ because it has $|V(F)|^k$ vertices. So every value $1/k$ occurs in every uniformity.
+
+\subsection*{What was known: hypergraphs}
+Let $d\ge3$. He and Nie \cite[Theorem~1.1]{HN} proved that $f_{F,H}(n)$ is at least a positive power of $n$ if $H$ is contained in some $F^{\circ k}$. (They speak of iterated blow-ups of $F$, which are obtained by substituting $F$ for one vertex at a time. Each of them is contained in some $F^{\circ k}$, and each $F^{\circ k}$ is one of them.) Hajebi
+\cite[Theorem~2.4]{Haj} proved their conjecture that otherwise it is $n^{o(1)}$. This settles for which $F$ and $H$ the growth is polynomial. Since every blow-up of $F^{\circ k}$ is contained in a higher power, it is polynomial exactly when $D_F(H)$ is finite.
+Theorem~\ref{thm:main} says what the power is when $H$ covers pairs and the target is a large blow-up. For $D=\infty$ it adds nothing to \cite{Haj}. The formula $1/D$ also holds if the edges of $H$ can be ordered so that each shares at least two vertices with an earlier one. Then $D$ is $1$ or $\infty$, and in the second case $f_{F,H}(n)$ is at most a power of $\log n$ \cite[Theorem~1.2]{HN}.
+
+\subsection*{What was known: graphs}
+Part (i) of Theorem~\ref{thm:graphs} for $s=2$ is \cite[Theorem~1.7]{GJS}. The case $k=2$, where the exponent is $1/2$, is largely due to others.
+Its upper bound follows for all $r>s$ from the bound $f_{F,K_{s+1}}(n)=O_F(\sqrt{n\log n})$ of Morris, Sahasrabudhe and
+Verstra\"ete \cite[Theorem~1.2]{MSV} for $K_{s+1}$-free graphs $F$. It holds for induced copies as well: in their construction \cite[Section~2 and Theorem~6.1]{MSV} a copy of $F$ is found inside a blow-up of $F$, and every edge contained in the vertex sets of two of the blow-ups has been deleted. For $r\ge s+2$ an exponent below
+$1/2$ was known earlier. Balogh, Chen and Luo \cite[Theorem~5]{BCL} proved that $f_{F,K_{s+2}}(n)=O\big(n^{1/2-1/(8v-10)}(\log n)^3\big)$ for every complete $s$-partite graph $F$ on $v$ vertices, and Gishboliner, Janzer and Sudakov \cite[Theorems~1.2 and~3.7]{GJS} extended this to every graph $F$ of clique number at most $s$. The lower bound is trivial for $r=s+1$, since neighbourhoods are
+$K_s$-free, and it is \cite[Theorem~2.4]{GJS} for $r=s+2$. What is new for $k=2$ is the lower bound for
+$s+3\le r\le s^2$. For $k\ge3$ we know of no earlier determination of the limit.
+
+The size of the target matters. For example, the exponent for an edge in $K_8$-free graphs is $1/7$, while the exponent for
+$K_{t,t}$ tends to $1/3$. For a clique $K_\ell$ in place of a large multipartite graph, Brada\v{c}, Janzer
+and Sarkar~\cite{BJS} proved, with a lower bound of Sudakov~\cite{S}, that the exponent is $\ell/(2r)+O_\ell(r^{-2})$.
+
+For $s=2$ the lower bound in \eqref{eq:gjs} holds for every graph of large minimum degree, bipartite or
+not. The \emph{degeneracy} of $F$ is the largest minimum degree of a subgraph of $F$.
+
+\begin{corollary}\label{cor:trianglefree}
+Let $r\ge4$ and $k=\ceil{\log_2 r}$. For every $\eps>0$ there is a $g$ such that every triangle-free graph $F$ of degeneracy at least $g$
+satisfies $n^{1/k-\eps}\le f_{F,K_r}(n)\le f^{\ind}_{F,K_r}(n)\le n^{1/k+\eps}$ for all large $n$.
+\end{corollary}
+
+\begin{proof}
+The upper bound is Theorem~\ref{thm:graphs}(ii) with $s=2$. For the lower bound, let $J\subseteq F$ have minimum degree at least $g$. A $J$-free
+set is $F$-free, and \cite[Theorem~1.7]{GJS} applies to $J$.
+\end{proof}
+
+For $r=3$ the exponent is $1/2$ for every triangle-free $F$, by \cite[Theorem~1]{MV}.
+
+\subsection*{Why pairs must be covered}
+The pentagon shows that (ii) fails without the condition on $H$. Let $F=K_2$ and $H=C_5$. The powers of $K_2$ are complete graphs, and $C_5$ is contained in a blow-up of $K_4$ but not in a blow-up of $K_2$. So
+the depth is $2$. But by a theorem of Erd\H{o}s, Faudree, Rousseau and Schelp \cite[Theorem~1]{EFRS}, the Ramsey number of $C_5$ and $K_n$ is $O(n^{3/2})$. So every $C_5$-free graph on $n$ vertices has an
+independent set of order $n^{2/3}$, and the exponent for $K_{t,t}$ is at least $2/3$ for every $t$, not $1/2$.
+
+\subsection*{The idea of the construction}
+We describe it for graphs, with $r=s^{k-1}+1$. Place $N=m^{k-\eps}$ vertices at random into $m$ buckets, independently in each of a large constant number $L$ of coordinates. Give each vertex a random label in each
+coordinate as well, where the labels are the vertices of an auxiliary graph $P$ with clique number at most $s$. It is natural to join two
+vertices when, in some coordinate, they share a bucket and their labels are adjacent. Two vertices rarely share $k$ buckets, so one may hope that each shared bucket
+contributes a factor $s$ to the size of a clique, for a total of at most $s^{k-1}$. The difficulty is that different pairs of a clique may use different
+coordinates. (Up to this point the construction follows a well-known pattern. Dudek and R\"odl~\cite{DR}, Gowers and Janzer~\cite{GJ} and the authors of~\cite{GJS,MSV} also place random blow-ups
+of the target on overlapping sets of vertices.)
+
+To prevent this, order the vertices and choose a random tournament on the buckets of each coordinate. When two
+vertices lie in different buckets of a coordinate, we require that the tournament arc go from the bucket of the smaller vertex to that of the
+larger one. Now suppose that the first and the last vertex of a clique share a bucket $b$ of some coordinate. A vertex between them in another bucket $b'$ would need both
+arcs $b\to b'$ and $b'\to b$. So the \emph{whole clique} lies in $b$, and the induction goes through.
+
+Ordering the vertices and keeping the arcs of a digraph that go forward is also a step in the work of Brada\v{c}~\cite{B} on Ramsey numbers. His main construction does this with a random order of the vertices of a digraph \cite[Lemma~2.3]{B}. His colourings for several colours map ordered vertices at random into a digraph
+\cite[proof of Theorem~1.6]{B}, following He and Wigderson~\cite{HW} and Alon and R\"odl~\cite{AR}. In one coordinate our condition has the same form. The difference lies in what the digraph does. In~\cite{B} it contains no transitive tournament on $s$ vertices, and this alone excludes cliques of size $s$. Our random tournaments contain large transitive
+tournaments and exclude no clique of fixed size by themselves. They only force the vertices between two vertices of a bucket into the same bucket, and the cliques are then bounded by the labels.
+
+For $d$-graphs the argument is the same. A copy of $H$ is split by its labels in one bucket into smaller pieces, and these splittings write $H$ into a lexicographic power of $F$. The condition that $H$ covers pairs is
+what lets us compare every vertex with the first and the last one.
+
+The price is that many tournament conditions must hold at once for a copy of $F$ to appear. In a large set of vertices we look for a
+bucket of one coordinate in which the vertices are well spread over the buckets of all other coordinates. There is then enough
+room to choose the copy of $F$ so that all these conditions hold (Section~\ref{sec:large}).
+
+\section{The lower bound: replacing parts}\label{sec:lower}
+
+Write $\alpha_F(G)$ for the largest size of a set of vertices of $G$ inducing an
+$F$-free subgraph.
+
+\begin{proposition}\label{prop:lower}
+Let $F$ be a $d$-graph, $k\ge1$ and $0<\eps<1/k$. There are $t$ and $c>0$ such that $\alpha_{F(t)}(G)\ge cn^{1/k-\eps}$ for every
+$F^{\circ k}$-free $d$-graph $G$ on $n$ vertices.
+\end{proposition}
+
+For $F=K_s$ the proposition is about $K_{s^k}$-free graphs. The proof takes a copy of $K_s(t)$ and replaces its $s$ parts, one at a time, by cliques of size $s^{k-1}$.
+
+\begin{proof}
+Let $V(F)=\{1,\dots,p\}$. Choose positive integers $b_p,b_{p-1},\dots,b_1$, in this order, with
+\begin{equation}\label{eq:sizes}
+ \eps b_i>p^k+\sum_{l>i}b_l,
+\end{equation}
+and let $J$ be the blow-up of $F$ in which vertex $i$ is replaced by $b_i$ vertices. With $t=\max_ib_i$, every $J$-free set is $F(t)$-free. We show by induction on $j$, for $1\le j\le k$, that every $F^{\circ j}$-free
+$G$ on $n$ vertices has $\alpha_J(G)\ge c_jn^{1/j-\eps}$ for some $c_j>0$. We may assume that $n$ is large. If $j=1$, then $J\supseteq F$ and all of $G$ is $J$-free.
+
+Let $j\ge2$ and $M=n^{1-1/j}$. If some set of at least $M$ vertices contains no $F^{\circ(j-1)}$, then by induction it contains a $J$-free set of size at least
+\[
+ c_{j-1}M^{1/(j-1)-\eps}\ge c_{j-1}n^{1/j-\eps}.
+\]
+So assume that every set of at least $M$ vertices contains an $F^{\circ(j-1)}$.
+
+We say that disjoint sets $C_1,\dots,C_p$ of vertices of $G$ are \emph{joined like $F$} if, for every edge $e$ of $F$, all sets with exactly one vertex in each $C_l$, $l\in e$, are edges of $G$. Given $i$ and disjoint sets $C_l$ for
+$l\ne i$, let $N_i(C_l:l\ne i)$ be the set of vertices $v$ outside these sets such that $\{v\}\cup\{x_l:l\in e\setminus\{i\}\}$ is an edge of $G$ for all edges $e$ of $F$ containing $i$ and all $x_l\in C_l$. For
+$F=K_s$ this is the common neighbourhood of the sets $C_l$.
+
+Let $U$ be a random set containing each vertex independently with probability
+$n^{-\eps}/M$. The expected size of $U$ is $n^{1/j-\eps}\to\infty$, so $|U|\ge\frac12n^{1/j-\eps}$ with probability $1-o(1)$. For fixed $i$ and fixed sets $C_l\subseteq V(G)$ with $|N_i(C_l:l\ne i)|<M$,
+\[
+ \P\big(|N_i(C_l:l\ne i)\cap U|\ge b_i\big)\le \Big(M\cdot\frac{n^{-\eps}}M\Big)^{b_i}=n^{-\eps b_i}.
+\]
+Consider all $i$ and all choices of the sets with $|C_l|=p^{j-1}$ for $l<i$ and $|C_l|=b_l$ for $l>i$. They have at most $p^k+\sum_{l>i}b_l$ vertices in total. So by \eqref{eq:sizes} and a union bound, with probability
+$1-o(1)$ none of these choices has $|N_i|<M$ and $|N_i\cap U|\ge b_i$. This idea of sampling is from \cite[Lemma~2.2]{GJS}. Fix a set $U$ with both properties.
+
+Suppose that $U$ contains a copy of $J$ with parts $B_1,\dots,B_p$, where $|B_i|=b_i$. These sets are joined like $F$. For $i=1,\dots,p$ in turn we replace $B_i$ by a set $C_i$ of $p^{j-1}$ vertices that contains an $F^{\circ(j-1)}$, and keep the sets
+joined like $F$. Suppose that $C_1,\dots,C_{i-1},B_i,\dots,B_p$ are joined like $F$, and let $N_i$ be defined by all of these sets except $B_i$. Then $B_i\subseteq N_i\cap U$. By the choice of $U$ we have $|N_i|\ge M$, so $N_i$ contains an
+$F^{\circ(j-1)}$, and we let $C_i$ be its vertex set. (It may leave $U$. This is why the union bound was over all of $V(G)$.)
+
+In the end $C_1,\dots,C_p$ each contain an $F^{\circ(j-1)}$ and are joined like $F$. So $G$ contains $F^{\circ j}$, a contradiction. Hence $U$ is $J$-free.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(i)]
+For all $k$ and $u$ we have
+\begin{equation}\label{eq:blowups}
+ F^{\circ k}(u)\subseteq F(u)^{\circ k}\subseteq F^{\circ k}(u^k).
+\end{equation}
+For the first inclusion, write the vertices of $F(u)$ as pairs $(x,a)$ with $x\in V(F)$ and $a\in[u]$, and map the $a$-th copy of the word $x_1\dots x_k$ to the word $(x_1,1)\dots(x_{k-1},1)(x_k,a)$. For the second, map $(x_1,a_1)\dots(x_k,a_k)$ to the copy of $x_1\dots x_k$ with
+index $(a_1,\dots,a_k)$. An edge of $F(u)$ has $d$ different first entries, so both maps preserve edges.
+
+Let $D=D_F(H)<\infty$. By \eqref{eq:blowups}, $H\subseteq F^{\circ D}(u)\subseteq F(u)^{\circ D}$ for some $u$. Apply Proposition~\ref{prop:lower} to $F(u)$ with $k=D$ and with $\eps/2$ in place of $\eps$. The blow-up $F(u)(t)$ is $F(ut)$, and
+$cn^{1/D-\eps/2}\ge n^{1/D-\eps}$ for large $n$.
+\end{proof}
+
+The inclusions \eqref{eq:blowups} also show that $D_{F(u)}(H)=D_F(H)$ for all $u$ and $H$.
+
+\section{The construction}\label{sec:construction}
+
+In the rest of the paper we prove Theorem~\ref{thm:main}(ii). It is trivial if $D_F(H)=1$. So it is enough to prove the following. For $D=\infty$ it is applied with every $k$.
+
+\begin{proposition}\label{prop:upper}
+Let $k\ge2$. If $H$ covers pairs and is not contained in $F^{\circ(k-1)}$, then $f^{\ind}_{F,H}(n)\le n^{1/k+o(1)}$.
+\end{proposition}
+
+Fix $F$, $H$ and $k$ as in the proposition and $0<\eps<1$. Let $q=|V(F)|\ge d$. Let $m$ be a large integer and put
+\[
+ \delta=\frac{\eps}{8k},\qquad c=\frac1{10q},\qquad L=\Big\lceil\frac{256(k+2)}{c\,\delta}\Big\rceil,\qquad
+ N=\floor{m^{k-\eps}},\qquad h=\floor{m^{\delta/2}} .
+\]
+So $L$ is a constant, and $h$ is a small power of $m$. Asymptotic notation refers to $m\to\infty$ with everything else fixed, and
+``with high probability'' means with probability $1-o(1)$. A reader interested in graphs may take $d=2$ and $H=K_r$ throughout, with $r>\omega(F)^{k-1}$.
+
+\subsection*{The labels}
+
+\begin{lemma}\label{lem:labels}
+For large $h$ there is a $d$-graph $P$ on $h$ vertices with the following properties.
+\begin{enumerate}
+\item[(P1)] Every set of at least $h^{1-c}$ vertices of $P$ contains an induced copy of $F$.
+\item[(P2)] If $S\subseteq V(P)$ has at least two vertices, and every two of them lie in a common edge of $P$, then $P[S]$ is isomorphic to an induced subgraph of $F$.
+\end{enumerate}
+\end{lemma}
+
+For graphs, (P2) says that every clique of $P$ has at most $\omega(F)$ vertices. In that case much more is true: \cite[Theorem~6.1]{MSV} has $C_F\sqrt{h\log h}$ in place of $h^{1-c}$.
+
+\begin{proof}
+Take $2h$ vertices and choose each $q$-set of them independently with probability $\pi=h^{1-q+1/5}$. A set of
+$u=\ceil{h^{1-c}}$ vertices contains no chosen $q$-set with probability at most
+\[
+ (1-\pi)^{\binom uq}\le\exp\big(-\Omega(h^{1-q+1/5+q(1-c)})\big)=\exp\big(-\Omega(h^{11/10})\big).
+\]
+There are at most $2^{2h}$ such sets, so with high probability each contains a chosen $q$-set.
+
+Next, for every two chosen sets that share at least two vertices, delete a vertex of one of them. For every three chosen sets $A_1,A_2,A_3$ for which there are
+different vertices $x_1\in A_2\cap A_3$, $x_2\in A_1\cap A_3$, $x_3\in A_1\cap A_2$, delete a vertex of one of the three. The expected numbers of such pairs and triples of sets are
+\[
+ O(h^{2q-2}\pi^2)=O(h^{2/5})\qquad\text{and}\qquad O(h^{3q-3}\pi^3)=O(h^{3/5}).
+\]
+So with high probability at least $h$ vertices remain. Keep $h$ of them and the chosen sets that they contain, place a copy of
+$F$ on each of these sets, and let $P$ be the union.
+
+Any two of the sets share at most one vertex, and edges have at least two. So the edges of $P$ inside a set $A$ are those of the copy of $F$ on $A$. This gives (P1). For (P2), let $x,y\in S$ be different, and let $A$ be the unique set containing both. If $z\in S$ is a third
+vertex, then $\{x,z\}$ and $\{y,z\}$ are also contained in sets. If $z\notin A$, these two sets and $A$ are three different sets, and one of them would have lost a vertex. So $S\subseteq A$.
+\end{proof}
+
+\subsection*{The hypergraph}
+Let $P$ be as in Lemma~\ref{lem:labels}. Give each vertex $v\in[N]$, in each \emph{coordinate} $i\in[L]$, a \emph{bucket} $b_i(v)\in[m]$ and a \emph{label}
+$a_i(v)\in V(P)$. For each $i\in[L]$ let $T_i$ be a random tournament on $[m]$. All buckets, labels and arcs are chosen uniformly and independently. We say
+that $v$ and $w$ \emph{agree} in coordinate $i$ if $b_i(v)=b_i(w)$. Let $G$ be the $d$-graph on $[N]$ in which a set $e$ of $d$ vertices is an edge if and only if
+\begin{enumerate}
+\item[(G1)] for all $v<w$ in $e$ and every coordinate $i$ in which $v$ and $w$ do not agree, $T_i$ contains the arc $b_i(v)\to b_i(w)$;
+\item[(G2)] in every coordinate in which $e$ lies in one bucket, the labels of its vertices are all equal or form an edge of $P$;
+\item[(G3)] in at least one coordinate, $e$ lies in one bucket and the labels of its vertices form an edge of $P$.
+\end{enumerate}
+For graphs, (G2) and (G3) say that the labels of two adjacent vertices are equal or adjacent in every coordinate in which the vertices agree, and adjacent in at least one of them.
+
+\begin{lemma}\label{lem:clique}
+Let $V'\subseteq[N]$ be a set in which no two vertices agree in $k$ or more coordinates. If a subgraph of $G[V']$ covers pairs, then it is contained in $F^{\circ(k-1)}$.
+\end{lemma}
+
+For graphs, this says that every clique in $G[V']$ has at most $\omega(F)^{k-1}$ vertices. The proof finds one coordinate in which the whole subgraph lies in one bucket. The \emph{label} of a vertex in this coordinate gives the first \emph{letter} of its word in $F^{\circ(k-1)}$, and the other letters come from induction.
+
+\begin{proof}
+Let $F^{\circ0}$ be a single vertex. We show by downward induction on $j\in\{0,\dots,k-1\}$ that a subgraph $Q$ of $G[V']$ that covers pairs is contained in $F^{\circ(k-1-j)}$ if there are $j$ coordinates in each of which all vertices of $Q$ have
+the same bucket and the same label. The lemma is the case $j=0$. We may assume that $Q$ has at least two vertices.
+
+\emph{All of $Q$ lies in one bucket.} Let $v$ and $w$ be the first and the last vertex of $Q$, and let $e$ be an edge of $Q$ containing both. By (G3) there is a coordinate $i$ in which $e$ lies in one bucket $b$ and has labels that form an edge of $P$. It is
+not one of the $j$ given coordinates, where all labels are equal. So $v$ and $w$ agree in $j+1$ coordinates. This is impossible if $j=k-1$, and proves the claim in that case. Let $j<k-1$, and let $u$ be a vertex of $Q$ with $v<u<w$. It lies in an edge of $Q$ with $v$, and
+in an edge of $Q$ with $w$. If $b_i(u)\ne b$, then (G1) requires both arcs $b\to b_i(u)$ and $b_i(u)\to b$ in $T_i$. Hence $b_i(u)=b$, and all vertices of $Q$ lie in the bucket $b$ of coordinate $i$.
+
+\emph{The labels split $Q$.} By (G2), the labels in coordinate $i$ on each edge of $Q$ are now either all equal or form an edge of $P$. Let $S$ be the set of labels that occur on $Q$ in coordinate $i$. It contains the labels of $e$, so $|S|\ge2$. Take any two labels in $S$ and two vertices of $Q$
+that have them. These vertices lie in an edge of $Q$, whose labels are not all equal and so form an edge of $P$. By (P2) there is an injective map $\varphi:S\to V(F)$ that maps every edge of $P[S]$ to an edge of $F$.
+
+For $x\in S$ let $Q_x$ consist of the vertices of $Q$ with label $x$ and the edges of $Q$ among them. It covers pairs: an edge of $Q$ containing two vertices of $Q_x$ has a repeated label, so all its labels are $x$. The vertices of $Q_x$ have the same bucket and
+the same label in $j+1$ coordinates. By induction there is an embedding $\psi_x$ of $Q_x$ in $F^{\circ(k-2-j)}$. Map a vertex $u$ of $Q$ with label $x$ to the word with first letter $\varphi(x)$, followed by the word $\psi_x(u)$. This map is injective. An edge of
+$Q$ whose labels form an edge of $P$ is mapped to words whose first letters are different and form an edge of $F$. Any other edge of $Q$ lies in some $Q_x$, and is mapped to words with the same first letter that form an edge of $F^{\circ(k-2-j)}$ after it. So $Q$ is contained in $F^{\circ(k-1-j)}$.
+\end{proof}
+
+The expected number of pairs of vertices that agree in at least $k$ coordinates is at most
+$N^2\binom Lkm^{-k}=O(Nm^{-\eps})=o(N)$. So with high probability we can delete at most $N/2$ vertices and be left with a set $V'$ as in Lemma~\ref{lem:clique}. Since $H$ covers pairs and is not contained in $F^{\circ(k-1)}$, the
+$d$-graph $G[V']$ is $H$-free. In the next section we prove the following.
+
+\begin{proposition}\label{prop:large}
+With high probability, every set $X\subseteq[N]$ of at least $m^{1+\eps}$ vertices, no two of which agree in $k$ or more coordinates, contains an
+induced copy of $F$ in $G$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:upper}, given Proposition~\ref{prop:large}]
+Given a large $n$, let $m=\ceil{(3n)^{1/(k-\eps)}}$. With high probability $V'$ has at least $N/2\ge n$ vertices. Any $n$ of them induce an $H$-free $d$-graph in which every
+set of at least $m^{1+\eps}$ vertices contains an induced copy of $F$. Hence $f^{\ind}_{F,H}(n)\le m^{1+\eps}=O(n^{(1+\eps)/(k-\eps)})$, and $\eps$ was
+arbitrary.
+\end{proof}
+
+\section{Large sets contain the target}\label{sec:large}
+
+A copy of $F$ will be found inside a single bucket of one coordinate $i$, on vertices whose labels in coordinate $i$ induce $F$ in $P$. For this we need every other
+coordinate to do no harm. That is so if the vertices of the copy have the same bucket and the same label there, or if they have different buckets there and satisfy (G1).
+Section~\ref{ss:tournaments} deals with (G1). Section~\ref{ss:spread} finds buckets in which the vertices are spread out over
+the other coordinates, Section~\ref{ss:popular} adds the labels, and Section~\ref{ss:assembly} puts the pieces together. The uniformity $d$ plays no role until the very end.
+
+\subsection{Tournaments}\label{ss:tournaments}
+Let $\tau=\floor{m^{\delta/4}}$.
+
+\begin{lemma}\label{lem:tournament}
+With high probability the following holds for all $J\subseteq[L]$ and all disjoint sets $A_1,\dots,A_q$ of $\tau$ vertices. If, for each
+$j\in J$, the vertices of $A_1\cup\dots\cup A_q$ lie in different buckets of coordinate $j$, then there are $v_1\in A_1,\dots,v_q\in A_q$ any two of which satisfy \textup{(G1)} in all
+coordinates of $J$.
+\end{lemma}
+
+\begin{proof}
+Fix all buckets, and fix $J$ and $A_1,\dots,A_q$ as in the lemma. Of the $\tau^q$ possible choices of $(v_1,\dots,v_q)$, choose greedily a family in which no two have two vertices in
+common. Each member excludes at most $\binom q2\tau^{q-2}$ choices, so we obtain at least $\tau^2/\binom q2$ of them. A given member has the desired property with probability
+$2^{-|J|\binom q2}$. These events are independent for different members, because different pairs of vertices in $A_1\cup\dots\cup A_q$ correspond to different arcs of $T_j$, for
+each $j\in J$. So all members fail with probability $\exp(-\Omega(\tau^2))$. There are at most $2^LN^{q\tau}=\exp(O(\tau\log m))$ choices of $J$ and
+$A_1,\dots,A_q$.
+\end{proof}
+
+\subsection{Spread-out buckets}\label{ss:spread}
+Let $Y\subseteq[N]$ and $y=|Y|$. We call a coordinate \emph{diffuse on $Y$} if each of its buckets contains at most $m^{-2\delta}y$ vertices of $Y$. We call a pair
+$(Y,I)$ \emph{admissible} if $y\ge m^{1+\eps/2}$, $I\subseteq[L]$, $|I|\ge L-k$, and every coordinate in $I$ is diffuse on $Y$.
+
+Even if all coordinates are diffuse on $Y$, the vertices in one bucket of coordinate $i$ may be concentrated in coordinate $j$. For instance, $Y$ may consist of vertices with
+$b_j(v)=\varphi(b_i(v))$ for some function $\varphi$. We show that this cannot happen for most coordinates $i\in I$ at once.
+
+The set $Y$ depends on all the random choices, so we shall use a union bound over $Y$. To describe concentration we also take a union bound over lists of buckets. The next lemma is about
+\emph{fixed} lists: they are chosen before any randomness is revealed.
+
+\begin{lemma}\label{lem:fixed}
+Fix a set $Y$ of $y\ge m^{1+\eps/2}$ vertices, disjoint sets $I_1,I_2\subseteq[L]$, and a set $S_{ij}(b)\subseteq[m]$ of at most $m^\delta$ buckets for all $i\in I_1$, $j\in I_2$ and
+$b\in[m]$. Call $(i,v)\in I_1\times Y$ a \emph{hit} if $b_j(v)\in S_{ij}(b_i(v))$ for some $j\in I_2$. For large $m$, the probability that all coordinates in $I_2$ are diffuse on $Y$ and there are at least
+$Ly/128$ hits is at most $m^{-(k+2)y}$.
+\end{lemma}
+
+\begin{proof}
+Reveal the buckets in the coordinates $j\in I_2$, and suppose that these are diffuse on $Y$. The buckets $b_i(v)$ with $i\in I_1$ and $v\in Y$ are still independent and uniform. So the events that
+$(i,v)$ is a hit are now independent. For each $i\in I_1$, the sum of their probabilities over $v\in Y$ is at most
+\[
+ \sum_{j\in I_2}\frac1m\sum_{b\in[m]}\ \sum_{b'\in S_{ij}(b)}|\{v\in Y:b_j(v)=b'\}|\le L\cdot m^\delta\cdot m^{-2\delta}y .
+\]
+So the expected number $\mu$ of hits is at most $L^2m^{-\delta}y$. A sum of independent indicators with mean $\mu$ is at least $x$ with probability at most $(e\mu/x)^x$ for $x>\mu$. With $x=Ly/128$ this is
+at most
+\[
+ \big(128eLm^{-\delta}\big)^{Ly/128}\le m^{-\delta Ly/256}\le m^{-(k+2)y}. \qedhere
+\]
+\end{proof}
+
+For an admissible pair $(Y,I)$ and $i\in I$, we say that a set $W\subseteq Y$ is \emph{spread out from $i$} if it is contained in one bucket of coordinate $i$, has at least $\frac12m^{\eps/4}$ vertices, and has at
+most $2m^{-\delta}|W|$ vertices in each bucket of each coordinate $j\in I\setminus\{i\}$.
+
+\begin{lemma}\label{lem:spread}
+With high probability, for every admissible pair $(Y,I)$ there are at least $L/2$ coordinates $i\in I$ for which $Y$ contains disjoint sets that are spread out from $i$ and have total size at least $y/2$.
+\end{lemma}
+
+\begin{proof}
+Let $(Y,I)$ be an admissible pair. Now we use the lists that describe $Y$. For distinct $i,j\in I$ and $b\in[m]$, let $Y_i(b)$ be the set of vertices of $Y$ in the bucket $b$ of coordinate $i$, and let
+$S^Y_{ij}(b)$ be the set of all $b'\in[m]$ such that more than $m^{-\delta}|Y_i(b)|$ vertices of $Y_i(b)$ lie in the bucket $b'$ of coordinate $j$. It has at most $m^\delta$ elements. We say that $(i,v)\in I\times Y$ is
+\emph{marked} if $b_j(v)\in S^Y_{ij}(b_i(v))$ for some $j\in I\setminus\{i\}$.
+
+\emph{With high probability, every admissible pair has fewer than $Ly/32$ marked $(i,v)$.} Suppose that $(Y,I)$ has at least $Ly/32$. Choose for each of them one $j$ as in the definition. In a uniformly random partition of $I$ into
+$I_1$ and $I_2$, each marked $(i,v)$ has $i\in I_1$ and its chosen $j$ in $I_2$ with probability $1/4$. So for some partition at least $Ly/128$ of them do. This means that the event of Lemma~\ref{lem:fixed} occurs for $Y$, $I_1$, $I_2$ and
+\emph{some} family of lists, namely $S_{ij}(b)=S^Y_{ij}(b)$. The probability that it occurs for any $Y$, $I_1$, $I_2$ and any family of lists is at most the sum of the bounds in Lemma~\ref{lem:fixed} over all of
+them. For given $y$ there are at most $N^y\le m^{ky}$ sets $Y$, at most $3^L$ pairs $I_1,I_2$, and at most
+\[
+ (m+1)^{m^\delta\cdot L^2m}=m^{O(m^{1+\delta})}=m^{o(y)}
+\]
+families of lists, since $\delta<\eps/2$. So this probability is at most $\sum_{y}m^{(k+o(1))y}m^{-(k+2)y}=o(1)$.
+
+Now let $(Y,I)$ be an admissible pair with fewer than $Ly/32$ marked $(i,v)$. Fewer than $L/4$ coordinates $i\in I$ have more than $y/8$ marked vertices. As $|I|\ge L-k\ge3L/4$, at least $L/2$ coordinates have at most
+$y/8$. Let $i$ be one of them. Discard the sets $Y_i(b)$ with fewer than $m^{\eps/4}$ vertices, and those in which more than half of the vertices are marked. We lose at most $m^{1+\eps/4}+y/4$ vertices. From each
+other set $Y_i(b)$ take the set $W$ of its unmarked vertices. These sets $W$ have total size at least $y-m^{1+\eps/4}-y/4-y/8\ge y/2$. Each has $|W|\ge\frac12|Y_i(b)|\ge\frac12m^{\eps/4}$. If $W$ has a vertex in the bucket
+$b'$ of a coordinate $j\in I\setminus\{i\}$, then $b'\notin S^Y_{ij}(b)$, because this vertex is unmarked. So at most $m^{-\delta}|Y_i(b)|\le2m^{-\delta}|W|$ vertices of $W$ lie in $b'$. Hence $W$ is spread out from $i$.
+\end{proof}
+
+\subsection{Popular labels}\label{ss:popular}
+Let $W$ be spread out from $i$. We say that a label is \emph{popular} on $W$ if at least $|W|/(2h)$ vertices of $W$ have it in coordinate $i$.
+
+\begin{lemma}\label{lem:popular}
+With high probability, for every admissible pair $(Y,I)$ there are an $i\in I$ and a set $W\subseteq Y$ that is spread out from $i$, such that the labels popular on $W$ contain an induced copy of $F$ in $P$.
+\end{lemma}
+
+\begin{proof}
+Admissible pairs and spread-out sets depend only on the buckets. Fix all buckets, such that the conclusion of Lemma~\ref{lem:spread} holds. The labels are still independent and uniform. For each admissible pair
+$(Y,I)$, fix a collection $\mathcal W$ of sets as in Lemma~\ref{lem:spread}, for at least $L/2$ coordinates $i$. Their sizes add up to at least $Ly/4$.
+
+Let $W\in\mathcal W$ be spread out from $i$, and suppose that the labels popular on $W$ contain no induced copy of $F$. By Lemma~\ref{lem:labels}, there are fewer than $h^{1-c}$ popular labels. The others are carried by fewer than $h\cdot|W|/(2h)=|W|/2$ vertices
+of $W$. So there are a set of at most $h^{1-c}$ labels and a set of at least $|W|/2$ vertices of $W$ whose labels in coordinate $i$ all belong to it. As $h\le|W|$, this has probability at most
+\[
+ 2^h2^{|W|}\big(h^{-c}\big)^{|W|/2}\le m^{-c\delta|W|/8}
+\]
+for large $m$. The labels of different $W\in\mathcal W$ are independent, since the sets for one coordinate are disjoint. So the probability that this happens for all $W\in\mathcal W$ is at most
+$m^{-c\delta Ly/32}\le m^{-(k+2)y}$. Sum over the at most $2^Lm^{ky}$ admissible pairs with $|Y|=y$, and over $y$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:large}}\label{ss:assembly}
+Assume that the conclusions of Lemmas~\ref{lem:tournament} and~\ref{lem:popular} hold, and let $X$ be a set as in the proposition.
+
+\emph{Finding $Y$.} Start with $Y=X$ and $I=[L]$. As long as some coordinate $i\in I$ is not diffuse on $Y$, choose a bucket of coordinate $i$ with more than $m^{-2\delta}|Y|$ vertices of $Y$, and then the most
+frequent label in coordinate $i$ on these vertices. Replace $Y$ by the set of vertices with this bucket and this label, and remove $i$ from $I$. Each step keeps at least a fraction $m^{-2\delta}/h\ge m^{-5\delta/2}$ of
+$Y$. So after at most $k$ steps we have
+\[
+ |Y|\ge m^{1+\eps-5k\delta/2}\ge m^{1+\eps/2}.
+\]
+After $k$ steps any two vertices of $Y$ would agree in $k$ coordinates, contrary to the assumption on $X$. So the process stops after fewer than $k$ steps, and $(Y,I)$ is admissible. In each coordinate outside $I$, all vertices
+of $Y$ have the same bucket and the same label.
+
+\emph{Choosing candidates.} Take $i$ and $W$ from Lemma~\ref{lem:popular}, and popular labels $x_1,\dots,x_q$ that induce a copy of $F$ in $P$. We choose disjoint sets $A_1,\dots,A_q\subseteq W$ of size $\tau$, such that the vertices in $A_l$ have label
+$x_l$ in coordinate $i$ and all $q\tau$ vertices lie in different buckets of each coordinate $j\in I\setminus\{i\}$. This can be done greedily. In each coordinate $j\in I\setminus\{i\}$, a vertex already chosen excludes the vertices of $W$ in its own bucket, and there are at most $2m^{-\delta}|W|$ of them. So at most
+\[
+ q\tau\cdot 2Lm^{-\delta}|W|=O\big(m^{-3\delta/4}|W|\big)
+\]
+vertices are excluded at any time. This is less than $|W|/(2h)$ for large $m$, as $1/h\ge m^{-\delta/2}$.
+
+\emph{The copy of $F$.} By Lemma~\ref{lem:tournament} with $J=I\setminus\{i\}$, there are $v_l\in A_l$ for $l=1,\dots,q$ any two of which satisfy (G1) in all coordinates of $I\setminus\{i\}$. No two of them agree in any of these coordinates. In coordinate
+$i$ they all agree, and their labels are $x_1,\dots,x_q$. In the coordinates outside $I$ they all agree and have equal labels. Let $e$ be a set of $d$ of these vertices. Then (G1) holds for $e$. The coordinates in which $e$ lies in one bucket are $i$ and those
+outside $I$, and in the latter its labels are equal. So $e$ is an edge of $G$ if and only if its labels in coordinate $i$ form an edge of $P$. Hence $v_1,\dots,v_q$ induce a copy of $F$ in $G$. \qed
+
+\section{What remains open}\label{sec:open}
+
+The main open question is what replaces the depth when some pair of vertices of $H$ lies in no edge. This is open already for graphs and $F=K_2$. Theorem~\ref{thm:main}(i) still gives the lower bound $1/D_F(H)$ for the limiting exponent. If $H$ contains an $H_0$ that covers pairs, then every
+$H_0$-free $d$-graph is $H$-free, and the upper bound $1/D_F(H_0)$ applies. For graphs and $F=K_s$ these bounds are easy to state. A blow-up of $K_s^{\circ k}=K_{s^k}$ contains $H$ if and only if $\chi(H)\le s^k$. So for every graph $H$ with at least one edge, the lower and the upper exponent for
+$K_s(t)$ in $H$-free graphs, which increase with $t$, have limits between
+\[
+ \frac1{\ceil{\log_s\chi(H)}}\qquad\text{and}\qquad\frac1{\ceil{\log_s\omega(H)}} .
+\]
+They are determined when these two numbers agree. For odd cycles of length at least $5$ and $s=2$ the two numbers are $1/2$ and $1$, and neither is right. If $H$ is not bipartite, then $f_{K_{t,t},H}(n)=O(n^{1-\eps_H})$ for all $t$, with some $\eps_H>0$ that does not depend on $t$, by a theorem of
+Mubayi and Verstra\"ete \cite[Theorem~3]{MV}. For the cycle of length $2\ell+1$ the lower exponent is at least $\ell/(\ell+1)$ by \cite[Theorem~1]{EFRS}. So the limits are not the same for all of these cycles, although they have the same
+clique number, chromatic number and depth. Does the exponent for $K_{t,t}$ in $C_5$-free graphs exist, and what is its limit as $t\to\infty$?
+
+The other question is about fixed targets, for which Theorem~\ref{thm:main} gives only an upper bound. How fast is the limit approached as $t\to\infty$? For $K_{t,t}$ in $K_4$-free graphs the distance from $1/2$ is at least $1/(16t-10)$ by \cite[Theorem~5]{BCL}. Gishboliner, Janzer and Sudakov \cite[Section~4.2]{GJS} asked for its order, and an upper bound of the same order $1/t$ is proved in the preprint~\cite{P}. We do not know the order of the distance when the depth is at least $3$.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorems~\ref{thm:graphs} and~\ref{thm:main} have been checked in Lean~4~\cite{Lean} with the library mathlib~\cite{mathlib}, in every uniformity and including the case $D=\infty$. The source is distributed with this paper. They are the theorems
+\begin{center}
+\texttt{ErdosRogers.theorem\_1\_1 : Theorem\_1\_1}\\ \texttt{ErdosRogers.theorem\_1\_2 : Theorem\_1\_2}
+\end{center}
+in the file \texttt{Main.lean}. The statements \texttt{Theorem\_1\_1} and \texttt{Theorem\_1\_2}, with all definitions behind them, are in \texttt{Statement.lean}, which contains no proofs. For graphs they use only notions from mathlib. An upper bound $n^{1/k+o(1)}$ is stated there as: for every $\eps>0$, at most $n^{1/k+\eps}$ for all large $n$. The
+proofs use the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}), and no result from the literature is assumed.
+
+Not formalized are Corollary~\ref{cor:trianglefree}, whose lower bound is quoted from~\cite{GJS}, the remarks in Section~\ref{sec:open}, and the examples and the comparisons with earlier work in the introduction.
+
+\begin{remark}
+The formal proof follows Sections~\ref{sec:lower} to~\ref{sec:large}, but it has a neater proof of Lemma~\ref{lem:labels}. Let $p$ be a prime and take the $h=p^3$ points of $\mathbb F_p^3$ as vertices. In place of random $q$-sets take all lines with a direction $(1,x,x^2)$, $x\in\mathbb F_p$. Two points lie on at most one line, and no three of these lines form
+a triangle, since three different directions are linearly independent. This is a construction of Wenger~\cite{W}. Now only the position of $F$ is random: on each line, give every point a random colour in $V(F)$, and let $d$ points form an edge if their colours are different and form an edge of $F$. Property (P2) follows as before. For (P1), let $X$ be a set of at least $2q^2p^2$ points. If
+no line contains points of $X$ in all $q$ colours, then each of the $p^3$ lines has a colour that is missing on its points in $X$. For given $X$ and given missing colours this has probability at most $(1-1/q)^{p|X|}\le e^{-2qp^3}$, and there are only $(2q)^{p^3}$ choices of $X$ and the colours. So with positive probability every set of at least $2q^2h^{2/3}$ vertices contains an induced copy
+of $F$.
+\end{remark}
+
+\section*{Note on AI assistance}
+AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean formalization, searched the literature and wrote this paper. No person has checked the argument. The literature search, last repeated on 22 December 2026, found no earlier proof of Theorems~\ref{thm:graphs} and~\ref{thm:main}, but it was not exhaustive.
+
+\begin{thebibliography}{99}
+\bibitem{AR} N. Alon and V. R\"odl, Sharp bounds for some multicolor Ramsey numbers, \emph{Combinatorica} 25 (2005), 125--141.
+\bibitem{BCL} J. Balogh, C. Chen and H. Luo, On the maximum $F$-free induced subgraphs in $K_t$-free graphs, \emph{Random Structures Algorithms} 66 (2025), e21273. Theorem numbers refer to \href{https://arxiv.org/abs/2406.13780v2}{arXiv:2406.13780v2}.
+\bibitem{B} D. Brada\v{c}, Off-diagonal Ramsey numbers, \href{https://arxiv.org/abs/2605.28793v3}{arXiv:2605.28793v3} (2026).
+\bibitem{BJS} D. Brada\v{c}, O. Janzer and R. Sarkar, On the asymptotics of the Erd\H{o}s--Rogers function, \href{https://arxiv.org/abs/2609.37987v2}{arXiv:2609.37987v2} (2026).
+\bibitem{DR} A. Dudek and V. R\"odl, On $K_s$-free subgraphs in $K_{s+k}$-free graphs and vertex Folkman numbers, \emph{Combinatorica} 31 (2011), 39--53.
+\bibitem{EFRS} P. Erd\H{o}s, R. J. Faudree, C. C. Rousseau and R. H. Schelp, On cycle--complete graph Ramsey numbers, \emph{J. Graph Theory} 2 (1978), 53--64.
+\bibitem{ER} P. Erd\H{o}s and C. A. Rogers, The construction of certain graphs, \emph{Canad. J. Math.} 14 (1962), 702--707.
+\bibitem{ES} P. Erd\H{o}s and G. Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} 2 (1935), 463--470.
+\bibitem{FPS} Z. F\"uredi, O. Pikhurko and M. Simonovits, The Tur\'an density of the hypergraph $\{abc,ade,bde,cde\}$, \emph{Electron. J. Combin.} 10 (2003), R18.
+\bibitem{GJS} L. Gishboliner, O. Janzer and B. Sudakov, Induced subgraphs of $K_r$-free graphs and the Erd\H{o}s--Rogers problem, \emph{Combinatorica} 45 (2025), article 23. Theorem numbers refer to \href{https://arxiv.org/abs/2409.06650v1}{arXiv:2409.06650v1}.
+\bibitem{GJ} W. T. Gowers and O. Janzer, Improved bounds for the Erd\H{o}s--Rogers function, \emph{Adv. Combin.} 2020, paper no. 3, 27 pp.
+\bibitem{Haj} S. Hajebi, Lexicographic amplification for directed hypergraphs, \href{https://arxiv.org/abs/2612.06264v2}{arXiv:2612.06264v2} (2026).
+\bibitem{HN} X. He and J. Nie, Generalized Erd\H{o}s--Rogers problems for hypergraphs, \emph{European J. Combin.} 135 (2026), 104372. Theorem numbers refer to \href{https://arxiv.org/abs/2504.03138v1}{arXiv:2504.03138v1}.
+\bibitem{HW} X. He and Y. Wigderson, Multicolor Ramsey numbers via pseudorandom graphs, \emph{Electron. J. Combin.} 27 (2020), P1.32.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381.
+\bibitem{MSV} R. Morris, J. Sahasrabudhe and J. Verstra\"ete, On the Erd\H{o}s--Rogers function, \href{https://arxiv.org/abs/2607.16118v1}{arXiv:2607.16118v1} (2026).
+\bibitem{MV} D. Mubayi and J. Verstra\"ete, Erd\H{o}s--Rogers functions for arbitrary pairs of graphs, \emph{Random Structures Algorithms} 68 (2026), e70078. Theorem numbers refer to \href{https://arxiv.org/abs/2407.03121v1}{arXiv:2407.03121v1}.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{P} S. Premkrishna, Balanced bicliques in $K_4$-free graphs and the Erd\H{o}s--Rogers problem, preprint, December 2026. \url{https://github.com/ShrishPremkrishna/erdos-rogers-bicliques}.
+\bibitem{S} B. Sudakov, Large $K_r$-free subgraphs in $K_s$-free graphs and some other Ramsey-type problems, \emph{Random Structures Algorithms} 26 (2005), 253--265.
+\bibitem{W} R. Wenger, Extremal graphs with no $C^4$'s, $C^6$'s, or $C^{10}$'s, \emph{J. Combin. Theory Ser. B} 52 (1991), 113--116.
+\end{thebibliography}
+\end{document}

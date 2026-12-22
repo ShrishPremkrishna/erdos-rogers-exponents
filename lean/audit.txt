@@ -1,0 +1,40 @@
+theorem_1_1 : Theorem_1_1
+theorem_1_2 : Theorem_1_2
+def ErdosRogers.Theorem_1_1 : Prop :=
+∀ (s r : ℕ),
+  2 ≤ s →
+    s < r →
+      (∀ (ε : ℝ),
+          0 < ε →
+            ∃ t,
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                ↑n ^ (1 / ↑⌈Real.logb ↑s ↑r⌉₊ - ε) ≤
+                  ↑(graphF (SimpleGraph.completeEquipartiteGraph s t) (SimpleGraph.completeGraph (Fin r)) n)) ∧
+        ∀ (V : Type) [Finite V] (F : SimpleGraph V),
+          F ≠ ⊥ →
+            F.cliqueNum ≤ s →
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∀ᶠ (n : ℕ) in Filter.atTop,
+                    ↑(graphFInd F (SimpleGraph.completeGraph (Fin r)) n) ≤ ↑n ^ (1 / ↑⌈Real.logb ↑s ↑r⌉₊ + ε)
+def ErdosRogers.Theorem_1_2 : Prop :=
+∀ (d : ℕ) (V W : Type) [Finite V] [Finite W] (F : DGraph d V) (H : DGraph d W),
+  2 ≤ d →
+    F.edges.Nonempty →
+      H.edges.Nonempty →
+        (∀ (D : ℕ),
+            F.depth H = ↑D →
+              ∀ (ε : ℝ), 0 < ε → ∃ t, ∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ (1 / ↑D - ε) ≤ ↑((F.blowup t).f H n)) ∧
+          (H.CoversPairs →
+            (∀ (D : ℕ),
+                F.depth H = ↑D → ∀ (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in Filter.atTop, ↑(F.fInd H n) ≤ ↑n ^ (1 / ↑D + ε)) ∧
+              (F.depth H = ⊤ → ∀ (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in Filter.atTop, ↑(F.fInd H n) ≤ ↑n ^ ε))
+'ErdosRogers.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosRogers.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosRogers.exponent_equipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosRogers.depth_completeGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosRogers.DGraph.f_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosRogers.DGraph.fInd_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosRogers.DGraph.contains_of_blowup_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosRogers.graphF_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosRogers.graphFInd_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+name = "ErdosRogers"
+version = "1.0.0"
+defaultTargets = ["ErdosRogers"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "ErdosRogers"
